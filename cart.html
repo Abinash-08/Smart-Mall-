@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cart | SmartMall</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="auth-container">
+
+<h2>Your Cart</h2>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+<td>{{ item[1] }}</td>
+<td>₹{{ item[2] }}</td>
+
+<td>
+<a href="/remove/{{ item[0] }}">
+<button>Remove</button>
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<h3>Total: ₹{{ total }}</h3>
+
+<br>
+
+<a href="/dashboard">
+<button>Back to Dashboard</button>
+</a>
+
+<a href="/checkout">
+<button>Checkout</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

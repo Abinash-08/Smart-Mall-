@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard | SmartMall</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="dashboard-container">
+
+<h1>Welcome to SmartMall Dashboard</h1>
+<p>Start scanning products and skip the queue.</p>
+
+<div class="dashboard-grid">
+
+<a href="/scan" class="dash-card">
+<span>📱</span>
+<h3>Scan Product</h3>
+</a>
+
+<a href="/cart" class="dash-card">
+<span>🛒</span>
+<h3>View Cart</h3>
+</a>
+
+<a href="/checkout" class="dash-card">
+<span>💳</span>
+<h3>Checkout</h3>
+</a>
+
+<a href="/ai_scan" class="dash-card">
+<span>🤖</span>
+<h3>AI Product Scan</h3>
+</a>
+
+<a href="/orders" class="dash-card">
+<span>🧾</span>
+<h3>Order History</h3>
+</a>
+
+<a href="/sales" class="dash-card">
+<span>📊</span>
+<h3>Sales Dashboard</h3>
+</a>
+
+<a href="/admin" class="dash-card">
+<span>⚙️</span>
+<h3>Admin Panel</h3>
+</a>
+
+<a href="/" class="dash-card logout">
+<span>🚪</span>
+<h3>Logout</h3>
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

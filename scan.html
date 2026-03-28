@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Scan Product | SmartMall</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+.scanner-container{
+max-width:500px;
+margin:120px auto;
+text-align:center;
+}
+
+#reader{
+width:320px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.scan-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:linear-gradient(135deg,#8e2de2,#4a00e0);
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.stop-btn{
+background:#ff4b5c;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="scanner-container">
+
+<h2>📷 SmartMall QR Scanner</h2>
+
+<p>Scan product QR code to add it to cart</p>
+
+<br>
+
+<div id="reader"></div>
+
+<br>
+
+<button class="scan-btn" onclick="startScanner()">Start Scanner</button>
+
+<button class="scan-btn stop-btn" onclick="stopScanner()">Stop Scanner</button>
+
+<br><br>
+
+<a href="/dashboard">
+<button class="scan-btn">Back to Dashboard</button>
+</a>
+
+</div>
+
+<script>
+
+let scanner;
+
+function startScanner(){
+
+scanner = new Html5Qrcode("reader");
+
+scanner.start(
+{ facingMode: "environment" },
+{
+fps:10,
+qrbox:{ width:250, height:250 }
+},
+
+(qrCodeMessage)=>{
+
+beep();
+
+window.location.href="/add_to_cart/"+qrCodeMessage;
+
+}
+
+);
+
+}
+
+function stopScanner(){
+
+if(scanner){
+scanner.stop().then(()=>{
+
+console.log("Scanner stopped");
+
+});
+}
+
+}
+
+function beep(){
+
+let audio = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+audio.play();
+
+}
+
+document.addEventListener("keydown", function(event){
+
+if(event.key === "q" || event.key === "Q"){
+
+stopScanner();
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

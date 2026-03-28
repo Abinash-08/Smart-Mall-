@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | SmartMall</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="login-wrapper">
+
+<div class="auth-container modern-auth">
+
+<h1 class="brand">🛍 SmartMall</h1>
+
+<h2>Create Your Account</h2>
+
+<p class="login-subtitle">Start your queue-free shopping experience</p>
+
+<form action="/register" method="POST">
+
+<div class="input-group">
+<span>👤</span>
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div class="input-group">
+<span>📧</span>
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<span>🔒</span>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<button type="submit" class="login-btn">Create Account</button>
+
+<p class="register-text">
+Already have an account?
+<a href="/login">Login</a>
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
